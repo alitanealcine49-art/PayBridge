@@ -7,228 +7,843 @@
 <link rel="manifest" href="./manifest.json">
 <title>PayBridge</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 :root{--green:#087c4b;--light:#e9f7ef;--bg:#f4f7f5;--text:#17231c;--muted:#78857d}
-body{background:var(--bg);color:var(--text);min-height:100vh}.hidden{display:none!important}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+.hidden{display:none!important}
 .login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#064b32,#087c4b,#13a36a)}
-.login-wrapper{width:100%;max-width:420px}.login-card{background:#fff;padding:28px 22px;border-radius:20px;box-shadow:0 12px 35px #00351d33}
-.login-logo,.logo{font-size:28px;font-weight:800;color:var(--green)}.login-logo{text-align:center;margin-bottom:10px}
-.login-logo span,.logo span{color:#16a66a}.login-description{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
-h2{font-size:23px;margin-bottom:8px}h3{font-size:16px;margin:15px 0}
+.login-wrapper{width:100%;max-width:420px}
+.login-card{background:#fff;padding:28px 22px;border-radius:20px;box-shadow:0 12px 35px #00351d33}
+.login-logo,.logo{font-size:28px;font-weight:800;color:var(--green)}
+.login-logo{text-align:center;margin-bottom:10px}
+.login-logo span,.logo span{color:#16a66a}
+.login-description{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
+h2{font-size:23px;margin-bottom:8px}
+h3{font-size:16px;margin:15px 0}
 label{display:block;font-size:13px;font-weight:bold;margin:16px 0 8px}
 input,select,textarea{width:100%;border:1px solid #dce5df;background:#fbfdfb;border-radius:10px;padding:14px;font-size:15px;outline:none;color:var(--text)}
 input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #087c4b16}
-textarea{resize:vertical}.btn{width:100%;border:0;border-radius:11px;background:var(--green);color:#fff;padding:15px;margin-top:18px;font-size:15px;font-weight:bold;cursor:pointer}
-.btn-secondary{background:#e9f4ed;color:var(--green)}.notice{background:#fff8e7;border:1px solid #f2dfad;color:#765a17;border-radius:10px;padding:12px;font-size:12px;line-height:1.6;margin-top:16px}
+textarea{resize:vertical}
+.btn{width:100%;border:0;border-radius:11px;background:var(--green);color:#fff;padding:15px;margin-top:18px;font-size:15px;font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-secondary{background:#e9f4ed;color:var(--green)}
+.notice{background:#fff8e7;border:1px solid #f2dfad;color:#765a17;border-radius:10px;padding:12px;font-size:12px;line-height:1.6;margin-top:16px}
 .login-footer{text-align:center;color:white;font-size:12px;margin-top:20px;line-height:1.8}
-.container{width:100%;max-width:650px;margin:auto;padding-bottom:95px}header{background:#fff;padding:17px 20px;border-bottom:1px solid #e7eee9}
-.header-content{display:flex;justify-content:space-between;align-items:center}.header-small{font-size:11px;color:var(--muted);margin-top:3px}
-.page{display:none;padding:22px 17px}.page.active{display:block}.subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
+.container{width:100%;max-width:650px;margin:auto;padding-bottom:95px}
+header{background:#fff;padding:17px 20px;border-bottom:1px solid #e7eee9}
+.header-content{display:flex;justify-content:space-between;align-items:center}
+.header-small{font-size:11px;color:var(--muted);margin-top:3px}
+.page{display:none;padding:22px 17px}
+.page.active{display:block}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
 .balance-card{background:linear-gradient(135deg,#075b39,#0c9860);color:#fff;padding:24px;border-radius:17px;margin:20px 0}
-.balance-label{font-size:13px;opacity:.85}.balance{font-size:33px;font-weight:bold;margin:12px 0}.demo-label{font-size:10px;background:#ffffff26;padding:6px 9px;border-radius:20px}
-.stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.stat{background:#fff;padding:17px;border-radius:13px;box-shadow:0 2px 8px #00000008}
-.stat strong{display:block;color:var(--green);font-size:23px;margin-bottom:5px}.stat small,.menu-card small{color:var(--muted);font-size:11px}
-.section-title{font-size:16px;font-weight:bold;margin:25px 0 13px}.menu-card{background:#fff;padding:18px 14px;border-radius:13px;cursor:pointer;border:1px solid #edf1ee}
-.symbol{color:var(--green);font-size:25px;margin-bottom:10px}.menu-card strong{display:block;font-size:14px}.menu-card small{display:block;margin-top:5px}
+.balance-label{font-size:13px;opacity:.85}
+.balance{font-size:33px;font-weight:bold;margin:12px 0}
+.demo-label{font-size:10px;background:#ffffff26;padding:6px 9px;border-radius:20px}
+.stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.stat{background:#fff;padding:17px;border-radius:13px;box-shadow:0 2px 8px #00000008}
+.stat strong{display:block;color:var(--green);font-size:23px;margin-bottom:5px}
+.stat small,.menu-card small{color:var(--muted);font-size:11px}
+.section-title{font-size:16px;font-weight:bold;margin:25px 0 13px}
+.menu-card{background:#fff;padding:18px 14px;border-radius:13px;cursor:pointer;border:1px solid #edf1ee}
+.symbol{color:var(--green);font-size:25px;margin-bottom:10px}
+.menu-card strong{display:block;font-size:14px}
+.menu-card small{display:block;margin-top:5px}
 .card{background:#fff;border-radius:15px;padding:18px;margin-top:15px;box-shadow:0 2px 9px #00000008}
-.fee-box{background:#f2f8f4;padding:14px;border-radius:10px;margin-top:18px}.fee-line{display:flex;justify-content:space-between;font-size:13px;padding:8px 0}
+.fee-box{background:#f2f8f4;padding:14px;border-radius:10px;margin-top:18px}
+.fee-line{display:flex;justify-content:space-between;font-size:13px;padding:8px 0}
 .fee-line.total{border-top:1px solid #d6e4da;margin-top:5px;padding-top:13px;font-weight:bold;color:var(--green)}
 .activity{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #edf1ee;font-size:13px}
-.activity:last-child{border-bottom:0}.activity small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.amount{color:var(--green);font-weight:bold;white-space:nowrap;font-size:12px}.badge{background:var(--light);color:var(--green);border-radius:20px;padding:6px 9px;font-size:10px}
-.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}.info-line{padding:13px 0;border-bottom:1px solid #edf1ee;font-size:13px}
-.info-line p{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px}
+.activity:last-child{border-bottom:0}
+.activity small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.amount{color:var(--green);font-weight:bold;white-space:nowrap;font-size:12px}
+.badge{background:var(--light);color:var(--green);border-radius:20px;padding:6px 9px;font-size:10px}
+.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+.info-line{padding:13px 0;border-bottom:1px solid #edf1ee;font-size:13px}
+.info-line p{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e8eee9;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:10}
-.nav-item{border:0;background:none;color:#89948d;font-size:10px;cursor:pointer;flex:1}.nav-item span{display:block;font-size:21px;margin-bottom:4px}.nav-item.active{color:var(--green);font-weight:bold}
+.nav-item{border:0;background:none;color:#89948d;font-size:10px;cursor:pointer;flex:1}
+.nav-item span{display:block;font-size:21px;margin-bottom:4px}
+.nav-item.active{color:var(--green);font-weight:bold}
 @media(min-width:700px){.container{margin-top:20px}}
 </style>
 </head>
+
 <body>
-<div id="loginPage" class="login-page"><div class="login-wrapper"><div class="login-card">
-<div class="login-logo">Pay<span>Bridge</span></div><p class="login-description">Bienvenue sur votre espace PayBridge</p>
-<div id="formInscription" class="hidden"><h2>Créer un compte</h2>
-<label>Nom complet</label><input id="nomInscription" type="text" autocomplete="name" placeholder="Votre nom complet">
-<label>Numéro de téléphone</label><input id="telephoneInscription" type="tel" autocomplete="tel" placeholder="Votre numéro">
-<label>Adresse email</label><input id="emailInscription" type="email" autocomplete="email" placeholder="Votre email">
-<label>Mot de passe</label><input id="passwordInscription" type="password" autocomplete="new-password" placeholder="Minimum 8 caractères">
-<button class="btn" onclick="inscrire()">Créer mon compte</button><button class="btn btn-secondary" onclick="afficherConnexion()">J'ai déjà un compte</button></div>
-<div id="formConnexion"><h2>Connexion</h2><label>Adresse email</label><input id="emailConnexion" type="email" autocomplete="email" placeholder="Votre email">
-<label>Mot de passe</label><input id="passwordConnexion" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
-<button class="btn" onclick="seConnecter()">Se connecter</button><button class="btn btn-secondary" onclick="afficherInscription()">Créer un compte</button></div>
+
+<div id="loginPage" class="login-page">
+<div class="login-wrapper">
+<div class="login-card">
+<div class="login-logo">Pay<span>Bridge</span></div>
+<p class="login-description">Bienvenue sur votre espace PayBridge</p>
+
+<div id="formInscription" class="hidden">
+<h2>Créer un compte</h2>
+<label>Nom complet</label>
+<input id="nomInscription" type="text" autocomplete="name" placeholder="Votre nom complet">
+
+<label>Numéro de téléphone</label>
+<input id="telephoneInscription" type="tel" autocomplete="tel" placeholder="Votre numéro">
+
+<label>Adresse email</label>
+<input id="emailInscription" type="email" autocomplete="email" placeholder="Votre email">
+
+<label>Mot de passe</label>
+<input id="passwordInscription" type="password" autocomplete="new-password" placeholder="Minimum 8 caractères">
+
+<button class="btn" onclick="inscrire()">Créer mon compte</button>
+<button class="btn btn-secondary" onclick="afficherConnexion()">J'ai déjà un compte</button>
+</div>
+
+<div id="formConnexion">
+<h2>Connexion</h2>
+<label>Adresse email</label>
+<input id="emailConnexion" type="email" autocomplete="email" placeholder="Votre email">
+
+<label>Mot de passe</label>
+<input id="passwordConnexion" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+
+<button class="btn" onclick="seConnecter()">Se connecter</button>
+<button class="btn btn-secondary" onclick="afficherInscription()">Créer un compte</button>
+</div>
+
 <p id="authMessage" role="status" style="font-size:13px;margin-top:15px;text-align:center;color:#087c4b"></p>
-<div class="notice">Ne saisissez jamais votre code secret MonCash ou NatCash. PayBridge ne vous le demandera jamais.</div></div>
-<div class="login-footer"><strong>PayBridge</strong> © 2026<br>Plus proche de vous !</div></div></div>
 
-<div id="app" class="container hidden"><header><div class="header-content"><div><div class="logo">Pay<span>Bridge</span></div><div class="header-small">Espace personnel</div></div><div style="font-size:23px;color:#087c4b">●</div></div></header>
-<section id="pageAccueil" class="page active"><h2 id="salutation">Bienvenue !</h2><p class="subtitle">Voici votre tableau de bord.</p>
-<div class="balance-card"><div class="balance-label">Solde</div><div class="balance">Non disponible</div><span class="demo-label">AUCUN SOLDE MONÉTAIRE CONNECTÉ</span></div>
-<div class="stats"><div class="stat"><strong id="statOperations">0</strong><small>Simulations enregistrées</small></div><div class="stat"><strong id="statNotifications">0</strong><small>Notifications</small></div></div>
-<div class="section-title">Services disponibles</div><div class="grid">
-<div class="menu-card" onclick="ouvrirPage('pageEchange')"><div class="symbol">⇄</div><strong>Échange</strong><small>Simuler un échange</small></div>
-<div class="menu-card" onclick="ouvrirPage('pageHistorique')"><div class="symbol">▤</div><strong>Historique</strong><small>Voir les activités</small></div>
-<div class="menu-card" onclick="ouvrirPage('pageNotifications')"><div class="symbol">♧</div><strong>Notifications</strong><small>Vos confirmations</small></div>
-<div class="menu-card" onclick="ouvrirPage('pageAssistance')"><div class="symbol">✉</div><strong>Assistance</strong><small>Nous contacter</small></div></div>
-<div class="section-title">Activités récentes</div><div class="card" id="dernieresActivites"><div class="empty">Aucune activité pour le moment.</div></div></section>
+<div class="notice">
+Ne saisissez jamais votre code secret MonCash ou NatCash. PayBridge ne vous le demandera jamais.
+</div>
+</div>
 
-<section id="pageEchange" class="page"><h2>Nouvel échange</h2><p class="subtitle">Simulez un échange entre deux services.</p><div class="card">
-<label>Service de départ</label><select id="depart"><option>MonCash</option><option>NatCash</option></select>
-<label>Service de destination</label><select id="destination"><option>NatCash</option><option>MonCash</option></select>
-<label>Numéro fictif du destinataire</label><input id="destinataire" type="text" inputmode="numeric" placeholder="8 chiffres fictifs">
-<label>Montant à échanger (HTG)</label><input id="montant" type="number" min="100" max="100000" placeholder="Entrez le montant" oninput="calculerFrais()">
-<div class="fee-box"><div class="fee-line"><span>Montant</span><strong id="affMontant">0 HTG</strong></div><div class="fee-line"><span>Frais de simulation</span><strong id="affFrais">0 HTG</strong></div><div class="fee-line total"><span>Total estimé</span><strong id="affTotal">0 HTG</strong></div></div>
-<div class="notice">Cette opération est uniquement une simulation. Aucun argent ne sera envoyé ou reçu.</div>
-<button class="btn" id="btnEchange" onclick="confirmerEchange()">Enregistrer la simulation</button></div></section>
+<div class="login-footer">
+<strong>PayBridge</strong> © 2026<br>
+Plus proche de vous !
+</div>
+</div>
+</div>
 
-<section id="pageHistorique" class="page"><h2>Historique détaillé</h2><p class="subtitle">Vos simulations enregistrées dans votre compte Supabase.</p><div class="card" id="listeHistorique"><div class="empty">Chargement...</div></div></section>
-<section id="pageNotifications" class="page"><h2>Notifications</h2><p class="subtitle">Les confirmations de vos simulations.</p><div class="card" id="listeNotifications"><div class="empty">Aucune notification.</div></div></section>
-<section id="pageProfil" class="page"><h2>Mon profil</h2><p class="subtitle">Informations de votre compte.</p><div class="card">
-<div class="info-line"><strong>Nom</strong><p id="profilNom" style="margin-top:6px">-</p></div><div class="info-line"><strong>Numéro de téléphone</strong><p id="profilTelephone" style="margin-top:6px">-</p></div>
-<div class="info-line"><strong>Email</strong><p id="profilEmail" style="margin-top:6px">-</p></div><div class="info-line"><strong>Type de compte</strong><p style="margin-top:6px">Compte utilisateur PayBridge</p></div>
-<button class="btn btn-secondary" onclick="deconnexion()">Se déconnecter</button></div></section>
-<section id="pageAssistance" class="page"><h2>Assistance clientèle</h2><p class="subtitle">Contactez notre service d'assistance.</p><div class="card">
-<div class="info-line"><strong>WhatsApp</strong><p style="margin:6px 0">+509 4777 1589</p><a href="https://wa.me/50947771589" style="color:#087c4b">Contacter sur WhatsApp</a></div>
-<div class="info-line"><strong>Email</strong><p style="margin:6px 0">dr0746015@gmail.com</p><a href="mailto:dr0746015@gmail.com" style="color:#087c4b">Envoyer un email</a></div>
-<label>Votre nom</label><input id="nomMessage" placeholder="Votre nom"><label>Votre email</label><input id="emailMessage" type="email" placeholder="Votre email">
-<label>Objet</label><input id="objetMessage" placeholder="Objet du message"><label>Votre message</label><textarea id="texteMessage" rows="4" placeholder="Écrivez votre message"></textarea>
-<button class="btn" onclick="envoyerMessage()">Préparer le message</button></div></section>
-<section id="pageParametres" class="page"><h2>Paramètres</h2><p class="subtitle">Informations et préférences de PayBridge.</p><div class="card"><h3>Informations de l'application</h3>
-<div class="info-line">Nom : PayBridge</div><div class="info-line">Version : 1.2</div><div class="info-line">Langue : Français</div>
-<button class="btn btn-secondary" onclick="ouvrirPage('pageConfidentialite')">Confidentialité</button><button class="btn btn-secondary" onclick="ouvrirPage('pageConditions')">Conditions d'utilisation</button><button class="btn btn-secondary" onclick="ouvrirPage('pageAssistance')">Contacter l'assistance</button></div></section>
-<section id="pageConfidentialite" class="page"><h2>Confidentialité</h2><div class="card"><p style="font-size:14px;line-height:1.8">PayBridge utilise Supabase pour l'authentification, le profil et l'enregistrement des simulations. Chaque utilisateur ne peut lire que ses propres simulations selon les règles RLS. Cette version ne se connecte pas aux comptes MonCash ou NatCash et ne réalise aucun transfert d'argent. Ne saisissez jamais votre code secret de portefeuille.</p></div></section>
-<section id="pageConditions" class="page"><h2>Conditions d'utilisation</h2><div class="card"><p style="font-size:14px;line-height:1.8">PayBridge est actuellement une application de simulation. Les montants et frais affichés sont fictifs. Aucune transaction financière réelle n'est effectuée. Les transferts réels nécessitent les API officielles et l'autorisation des fournisseurs.</p></div></section>
+<div id="app" class="container hidden">
+
+<header>
+<div class="header-content">
+<div>
+<div class="logo">Pay<span>Bridge</span></div>
+<div class="header-small">Espace personnel</div>
+</div>
+<div style="font-size:23px;color:#087c4b">●</div>
+</div>
+</header>
+
+<section id="pageAccueil" class="page active">
+<h2 id="salutation">Bienvenue !</h2>
+<p class="subtitle">Voici votre tableau de bord.</p>
+
+<div class="balance-card">
+<div class="balance-label">Solde</div>
+<div class="balance">Non disponible</div>
+<span class="demo-label">AUCUN SOLDE MONÉTAIRE CONNECTÉ</span>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong id="statOperations">0</strong>
+<small>Simulations enregistrées</small>
+</div>
+<div class="stat">
+<strong id="statNotifications">0</strong>
+<small>Notifications</small>
+</div>
+</div>
+
+<div class="section-title">Services disponibles</div>
+<div class="grid">
+
+<div class="menu-card" onclick="ouvrirPage('pageEchange')">
+<div class="symbol">⇄</div>
+<strong>Échange</strong>
+<small>Simuler un échange</small>
+</div>
+
+<div class="menu-card" onclick="ouvrirPage('pageHistorique')">
+<div class="symbol">▤</div>
+<strong>Historique</strong>
+<small>Voir les activités</small>
+</div>
+
+<div class="menu-card" onclick="ouvrirPage('pageNotifications')">
+<div class="symbol">♧</div>
+<strong>Notifications</strong>
+<small>Vos confirmations</small>
+</div>
+
+<div class="menu-card" onclick="ouvrirPage('pageAssistance')">
+<div class="symbol">✉</div>
+<strong>Assistance</strong>
+<small>Nous contacter</small>
+</div>
+
+</div>
+
+<div class="section-title">Activités récentes</div>
+<div class="card" id="dernieresActivites">
+<div class="empty">Aucune activité pour le moment.</div>
+</div>
+</section>
+
+<section id="pageEchange" class="page">
+<h2>Nouvel échange</h2>
+<p class="subtitle">Simulez un échange entre deux services.</p>
+
+<div class="card">
+<label>Service de départ</label>
+<select id="depart">
+<option>MonCash</option>
+<option>NatCash</option>
+</select>
+
+<label>Service de destination</label>
+<select id="destination">
+<option>NatCash</option>
+<option>MonCash</option>
+</select>
+
+<label>Numéro fictif du destinataire</label>
+<input id="destinataire" type="text" inputmode="numeric" placeholder="8 chiffres fictifs">
+
+<label>Montant à échanger (HTG)</label>
+<input id="montant" type="number" min="100" max="100000" placeholder="Entrez le montant" oninput="calculerFrais()">
+
+<div class="fee-box">
+<div class="fee-line">
+<span>Montant</span>
+<strong id="affMontant">0 HTG</strong>
+</div>
+<div class="fee-line">
+<span>Frais de simulation</span>
+<strong id="affFrais">0 HTG</strong>
+</div>
+<div class="fee-line total">
+<span>Total estimé</span>
+<strong id="affTotal">0 HTG</strong>
+</div>
+</div>
+
+<div class="notice">
+Cette opération est uniquement une simulation. Aucun argent ne sera envoyé ou reçu.
+</div>
+
+<button class="btn" id="btnEchange" onclick="confirmerEchange()">Enregistrer la simulation</button>
+</div>
+</section>
+
+<section id="pageHistorique" class="page">
+<h2>Historique détaillé</h2>
+<p class="subtitle">Vos simulations enregistrées dans votre compte Supabase.</p>
+<div class="card" id="listeHistorique">
+<div class="empty">Chargement...</div>
+</div>
+</section>
+
+<section id="pageNotifications" class="page">
+<h2>Notifications</h2>
+<p class="subtitle">Les confirmations de vos simulations.</p>
+<div class="card" id="listeNotifications">
+<div class="empty">Aucune notification.</div>
+</div>
+</section>
+
+<section id="pageProfil" class="page">
+<h2>Mon profil</h2>
+<p class="subtitle">Informations de votre compte.</p>
+
+<div class="card">
+<div class="info-line">
+<strong>Nom</strong>
+<p id="profilNom" style="margin-top:6px">-</p>
+</div>
+
+<div class="info-line">
+<strong>Numéro de téléphone</strong>
+<p id="profilTelephone" style="margin-top:6px">-</p>
+</div>
+
+<div class="info-line">
+<strong>Email</strong>
+<p id="profilEmail" style="margin-top:6px">-</p>
+</div>
+
+<div class="info-line">
+<strong>Type de compte</strong>
+<p style="margin-top:6px">Compte utilisateur PayBridge</p>
+</div>
+
+<button class="btn btn-secondary" onclick="deconnexion()">Se déconnecter</button>
+</div>
+</section>
+
+<section id="pageAssistance" class="page">
+<h2>Assistance clientèle</h2>
+<p class="subtitle">Contactez notre service d'assistance.</p>
+
+<div class="card">
+<div class="info-line">
+<strong>WhatsApp</strong>
+<p style="margin:6px 0">+509 4777 1589</p>
+<a href="https://wa.me/50947771589" style="color:#087c4b">Contacter sur WhatsApp</a>
+</div>
+
+<div class="info-line">
+<strong>Email</strong>
+<p style="margin:6px 0">dr0746015@gmail.com</p>
+<a href="mailto:dr0746015@gmail.com" style="color:#087c4b">Envoyer un email</a>
+</div>
+
+<label>Votre nom</label>
+<input id="nomMessage" placeholder="Votre nom">
+
+<label>Votre email</label>
+<input id="emailMessage" type="email" placeholder="Votre email">
+
+<label>Objet</label>
+<input id="objetMessage" placeholder="Objet du message">
+
+<label>Votre message</label>
+<textarea id="texteMessage" rows="4" placeholder="Écrivez votre message"></textarea>
+
+<button class="btn" onclick="envoyerMessage()">Préparer le message</button>
+</div>
+</section>
+
+<section id="pageParametres" class="page">
+<h2>Paramètres</h2>
+<p class="subtitle">Informations et préférences de PayBridge.</p>
+
+<div class="card">
+<h3>Informations de l'application</h3>
+<div class="info-line">Nom : PayBridge</div>
+<div class="info-line">Version : 1.2</div>
+<div class="info-line">Langue : Français</div>
+
+<button class="btn btn-secondary" onclick="ouvrirPage('pageConfidentialite')">Confidentialité</button>
+<button class="btn btn-secondary" onclick="ouvrirPage('pageConditions')">Conditions d'utilisation</button>
+<button class="btn btn-secondary" onclick="ouvrirPage('pageAssistance')">Contacter l'assistance</button>
+</div>
+</section>
+
+<section id="pageConfidentialite" class="page">
+<h2>Confidentialité</h2>
+<div class="card">
+<p style="font-size:14px;line-height:1.8">
+PayBridge utilise Supabase pour l'authentification, le profil et l'enregistrement des simulations. Chaque utilisateur ne peut lire que ses propres simulations selon les règles RLS. Cette version ne se connecte pas aux comptes MonCash ou NatCash et ne réalise aucun transfert d'argent. Ne saisissez jamais votre code secret de portefeuille.
+</p>
+</div>
+</section>
+
+<section id="pageConditions" class="page">
+<h2>Conditions d'utilisation</h2>
+<div class="card">
+<p style="font-size:14px;line-height:1.8">
+PayBridge est actuellement une application de simulation. Les montants et frais affichés sont fictifs. Aucune transaction financière réelle n'est effectuée. Les transferts réels nécessitent les API officielles et l'autorisation des fournisseurs.
+</p>
+</div>
+</section>
+
 <footer>PayBridge © 2026 — Simulations uniquement</footer>
+
 <nav class="bottom-nav">
-<button class="nav-item active" onclick="ouvrirPage('pageAccueil',this)"><span>⌂</span>Accueil</button><button class="nav-item" onclick="ouvrirPage('pageEchange',this)"><span>⇄</span>Échange</button>
-<button class="nav-item" onclick="ouvrirPage('pageHistorique',this)"><span>▤</span>Historique</button><button class="nav-item" onclick="ouvrirPage('pageProfil',this)"><span>♙</span>Profil</button><button class="nav-item" onclick="ouvrirPage('pageParametres',this)"><span>⚙</span>Plus</button></nav></div>
+<button class="nav-item active" onclick="ouvrirPage('pageAccueil',this)">
+<span>⌂</span>Accueil
+</button>
+<button class="nav-item" onclick="ouvrirPage('pageEchange',this)">
+<span>⇄</span>Échange
+</button>
+<button class="nav-item" onclick="ouvrirPage('pageHistorique',this)">
+<span>▤</span>Historique
+</button>
+<button class="nav-item" onclick="ouvrirPage('pageProfil',this)">
+<span>♙</span>Profil
+</button>
+<button class="nav-item" onclick="ouvrirPage('pageParametres',this)">
+<span>⚙</span>Plus
+</button>
+</nav>
+</div>
 
 <script>
 const SUPABASE_URL="https://ogbjunbdgvsvlrglwmyn.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_oYTWqp-1RsMQGhXhbqNilA_A6kUfsqs";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
 let utilisateurConnecte=null;
 let historiqueCache=[];
-const baremeFrais=[
-{min:100,max:499,frais:30},{min:500,max:999,frais:50},{min:1000,max:1999,frais:85},
-{min:2000,max:2999,frais:110},{min:3000,max:4999,frais:175},{min:5000,max:7499,frais:260},
-{min:7500,max:9999,frais:300},{min:10000,max:25000,frais:350},{min:25001,max:50000,frais:500},{min:50001,max:100000,frais:1750}];
 
-function messageAuth(message,erreur=false){const el=document.getElementById("authMessage");el.textContent=message;el.style.color=erreur?"#b42318":"#087c4b";}
-function afficherInscription(){document.getElementById("formConnexion").classList.add("hidden");document.getElementById("formInscription").classList.remove("hidden");messageAuth("");}
-function afficherConnexion(){document.getElementById("formInscription").classList.add("hidden");document.getElementById("formConnexion").classList.remove("hidden");messageAuth("");}
+const baremeFrais=[
+{min:100,max:499,frais:30},
+{min:500,max:999,frais:50},
+{min:1000,max:1999,frais:85},
+{min:2000,max:2999,frais:110},
+{min:3000,max:4999,frais:175},
+{min:5000,max:7499,frais:260},
+{min:7500,max:9999,frais:300},
+{min:10000,max:25000,frais:350},
+{min:25001,max:50000,frais:500},
+{min:50001,max:100000,frais:1750}
+];
+
+function messageAuth(message,erreur=false){
+ const el=document.getElementById("authMessage");
+ el.textContent=message;
+ el.style.color=erreur?"#b42318":"#087c4b";
+}
+
+function afficherInscription(){
+ document.getElementById("formConnexion").classList.add("hidden");
+ document.getElementById("formInscription").classList.remove("hidden");
+ messageAuth("");
+}
+
+function afficherConnexion(){
+ document.getElementById("formInscription").classList.add("hidden");
+ document.getElementById("formConnexion").classList.remove("hidden");
+ messageAuth("");
+}
 
 async function inscrire(){
- const nom=document.getElementById("nomInscription").value.trim(),telephone=document.getElementById("telephoneInscription").value.trim();
- const email=document.getElementById("emailInscription").value.trim(),password=document.getElementById("passwordInscription").value;
- if(!nom||!telephone||!email||!password){messageAuth("Remplissez tous les champs.",true);return;}
- if(password.length<8){messageAuth("Le mot de passe doit contenir au moins 8 caractères.",true);return;}
- messageAuth("Création du compte en cours...");
- const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:nom,phone:telephone}}});
- if(error){messageAuth(error.message,true);return;}
- if(data.session&&data.user)await chargerProfil(data.user);
- else messageAuth("Compte créé. Vérifiez votre email pour confirmer l'inscription, puis connectez-vous.");
-}
-async function seConnecter(){
- const email=document.getElementById("emailConnexion").value.trim(),password=document.getElementById("passwordConnexion").value;
- if(!email||!password){messageAuth("Entrez votre email et votre mot de passe.",true);return;}
- messageAuth("Connexion en cours...");
- const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- if(error){messageAuth(error.message,true);return;} await chargerProfil(data.user);
-}
-async function chargerProfil(user){
- if(!user)return; utilisateurConnecte=user;
- const {data:profil,error}=await supabaseClient.from("profiles").select("id,full_name,phone").eq("id",user.id).maybeSingle();
- if(error){messageAuth("Connexion réussie, mais lecture du profil impossible : "+error.message,true);return;}
- let p=profil;
- if(!p){
-  const nouveau={id:user.id,full_name:user.user_metadata?.full_name||user.email||"Utilisateur",phone:user.user_metadata?.phone||""};
-  const {data:insere,error:insertError}=await supabaseClient.from("profiles").insert(nouveau).select("id,full_name,phone").single();
-  if(insertError){messageAuth("Profil non créé : "+insertError.message,true);return;} p=insere;
+ const nom=document.getElementById("nomInscription").value.trim();
+ const telephone=document.getElementById("telephoneInscription").value.trim();
+ const email=document.getElementById("emailInscription").value.trim();
+ const password=document.getElementById("passwordInscription").value;
+
+ if(!nom||!telephone||!email||!password){
+  messageAuth("Remplissez tous les champs.",true);
+  return;
  }
+
+ if(password.length<8){
+  messageAuth("Le mot de passe doit contenir au moins 8 caractères.",true);
+  return;
+ }
+
+ messageAuth("Création du compte en cours...");
+
+ const {data,error}=await supabaseClient.auth.signUp({
+  email,
+  password,
+  options:{
+   data:{
+    full_name:nom,
+    phone:telephone
+   }
+  }
+ });
+
+ if(error){
+  messageAuth(error.message,true);
+  return;
+ }
+
+ if(data.session&&data.user){
+  await chargerProfil(data.user);
+ }else{
+  messageAuth("Compte créé. Vérifiez votre email pour confirmer l'inscription, puis connectez-vous.");
+ }
+}
+
+async function seConnecter(){
+ const email=document.getElementById("emailConnexion").value.trim();
+ const password=document.getElementById("passwordConnexion").value;
+
+ if(!email||!password){
+  messageAuth("Entrez votre email et votre mot de passe.",true);
+  return;
+ }
+
+ messageAuth("Connexion en cours...");
+
+ const {data,error}=await supabaseClient.auth.signInWithPassword({
+  email,
+  password
+ });
+
+ if(error){
+  messageAuth(error.message,true);
+  return;
+ }
+
+ await chargerProfil(data.user);
+}
+
+async function chargerProfil(user){
+ if(!user)return;
+
+ utilisateurConnecte=user;
+
+ const {data:profil,error}=await supabaseClient
+  .from("profiles")
+  .select("id,full_name,phone")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(error){
+  messageAuth("Connexion réussie, mais lecture du profil impossible : "+error.message,true);
+  return;
+ }
+
+ let p=profil;
+
+ if(!p){
+  const nouveau={
+   id:user.id,
+   full_name:user.user_metadata?.full_name||user.email||"Utilisateur",
+   phone:user.user_metadata?.phone||""
+  };
+
+  const {data:insere,error:insertError}=await supabaseClient
+   .from("profiles")
+   .insert(nouveau)
+   .select("id,full_name,phone")
+   .single();
+
+  if(insertError){
+   messageAuth("Profil non créé : "+insertError.message,true);
+   return;
+  }
+
+  p=insere;
+ }
+
  document.getElementById("profilNom").textContent=p.full_name||"Utilisateur";
  document.getElementById("profilTelephone").textContent=p.phone||"Non renseigné";
  document.getElementById("profilEmail").textContent=user.email||"-";
- document.getElementById("salutation").textContent="Bienvenue, "+(p.full_name||"Utilisateur");
- document.getElementById("loginPage").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
- await chargerHistorique();ouvrirPage("pageAccueil");actualiserAccueil();
-}
-async function deconnexion(){
- const {error}=await supabaseClient.auth.signOut();if(error){alert("Erreur de déconnexion : "+error.message);return;}
- utilisateurConnecte=null;historiqueCache=[];document.getElementById("app").classList.add("hidden");document.getElementById("loginPage").classList.remove("hidden");
- afficherConnexion();document.getElementById("emailConnexion").value="";document.getElementById("passwordConnexion").value="";
-}
-function echapperHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function formaterMontant(n){return Number(n||0).toLocaleString("fr-FR")+" HTG";}
-function lireDate(op){const d=op.created?new Date(op.created):null;return d&&!isNaN(d)?d.toLocaleString("fr-FR"):"Date non disponible";}
-function convertirLigne(row){return {id:row.id,depart:row.source_service,destination:row.destination_service,destinataire:row.recipient_reference,montant:Number(row.amount),frais:Number(row.fee),date:lireDate(row),statut:row.status};}
 
+ document.getElementById("salutation").textContent=
+  "Bienvenue, "+(p.full_name||"Utilisateur");
+
+ document.getElementById("loginPage").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+
+ await chargerHistorique();
+
+ ouvrirPage("pageAccueil");
+ actualiserAccueil();
+}
+
+async function deconnexion(){
+ const {error}=await supabaseClient.auth.signOut();
+
+ if(error){
+  alert("Erreur de déconnexion : "+error.message);
+  return;
+ }
+
+ utilisateurConnecte=null;
+ historiqueCache=[];
+
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("loginPage").classList.remove("hidden");
+
+ afficherConnexion();
+
+ document.getElementById("emailConnexion").value="";
+ document.getElementById("passwordConnexion").value="";
+}
+
+function echapperHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function formaterMontant(n){
+ return Number(n||0).toLocaleString("fr-FR")+" HTG";
+}
+
+/* CORRECTION : utilisation de created_at */
+function lireDate(op){
+ const d=op.created_at?new Date(op.created_at):null;
+
+ return d&&!isNaN(d)
+  ?d.toLocaleString("fr-FR")
+  :"Date non disponible";
+}
+
+function convertirLigne(row){
+ return {
+  id:row.id,
+  depart:row.source_service,
+  destination:row.destination_service,
+  destinataire:row.recipient_reference,
+  montant:Number(row.amount),
+  frais:Number(row.fee),
+  date:lireDate(row),
+  statut:row.status
+ };
+}
+
+/* HISTORIQUE : created_at */
 async function chargerHistorique(){
  if(!utilisateurConnecte)return;
- const {data,error}=await supabaseClient.from("transactions").select("id,user_id,source_service,destination_service,recipient_reference,amount,fee,status,created").eq("user_id",utilisateurConnecte.id).order("created",{ascending:false});
- if(error){alert("Impossible de charger l'historique Supabase : "+error.message);return;}
+
+ const {data,error}=await supabaseClient
+  .from("transactions")
+  .select("id,user_id,source_service,destination_service,recipient_reference,amount,fee,status,created_at")
+  .eq("user_id",utilisateurConnecte.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  alert("Impossible de charger l'historique Supabase : "+error.message);
+  return;
+ }
+
  historiqueCache=(data||[]).map(convertirLigne);
 }
-function obtenirHistorique(){return historiqueCache;}
+
+function obtenirHistorique(){
+ return historiqueCache;
+}
+
 function ouvrirPage(id,bouton){
  document.querySelectorAll("#app .page").forEach(p=>p.classList.remove("active"));
- const cible=document.getElementById(id);if(cible)cible.classList.add("active");
+
+ const cible=document.getElementById(id);
+ if(cible)cible.classList.add("active");
+
  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
- const map={pageAccueil:0,pageEchange:1,pageHistorique:2,pageProfil:3,pageParametres:4};
- if(bouton) bouton.classList.add("active");else if(map[id]!==undefined)document.querySelectorAll(".nav-item")[map[id]].classList.add("active");
- if(id==="pageHistorique")afficherHistorique();if(id==="pageNotifications")afficherNotifications();if(id==="pageAccueil")actualiserAccueil();
+
+ const map={
+  pageAccueil:0,
+  pageEchange:1,
+  pageHistorique:2,
+  pageProfil:3,
+  pageParametres:4
+ };
+
+ if(bouton){
+  bouton.classList.add("active");
+ }else if(map[id]!==undefined){
+  document.querySelectorAll(".nav-item")[map[id]].classList.add("active");
+ }
+
+ if(id==="pageHistorique")afficherHistorique();
+ if(id==="pageNotifications")afficherNotifications();
+ if(id==="pageAccueil")actualiserAccueil();
 }
+
 function calculerFrais(){
- const montant=Number(document.getElementById("montant").value),tranche=baremeFrais.find(t=>montant>=t.min&&montant<=t.max),frais=tranche?tranche.frais:0,m=Number.isFinite(montant)?montant:0;
- document.getElementById("affMontant").textContent=formaterMontant(m);document.getElementById("affFrais").textContent=formaterMontant(frais);
- document.getElementById("affTotal").textContent=formaterMontant(m+frais);return frais;
+ const montant=Number(document.getElementById("montant").value);
+
+ const tranche=baremeFrais.find(t=>
+  montant>=t.min&&montant<=t.max
+ );
+
+ const frais=tranche?tranche.frais:0;
+ const m=Number.isFinite(montant)?montant:0;
+
+ document.getElementById("affMontant").textContent=formaterMontant(m);
+ document.getElementById("affFrais").textContent=formaterMontant(frais);
+ document.getElementById("affTotal").textContent=formaterMontant(m+frais);
+
+ return frais;
 }
+
 async function confirmerEchange(){
- if(!utilisateurConnecte){alert("Connectez-vous d'abord.");return;}
- const depart=document.getElementById("depart").value,destination=document.getElementById("destination").value;
- const destinataire=document.getElementById("destinataire").value.trim(),montant=Number(document.getElementById("montant").value);
- if(depart===destination){alert("Choisissez deux services différents.");return;}
- if(!/^[0-9]{8}$/.test(destinataire)){alert("Entrez un numéro fictif de 8 chiffres.");return;}
- if(!Number.isFinite(montant)||montant<100||montant>100000){alert("Le montant doit être entre 100 et 100 000 HTG.");return;}
+ if(!utilisateurConnecte){
+  alert("Connectez-vous d'abord.");
+  return;
+ }
+
+ const depart=document.getElementById("depart").value;
+ const destination=document.getElementById("destination").value;
+ const destinataire=document.getElementById("destinataire").value.trim();
+ const montant=Number(document.getElementById("montant").value);
+
+ if(depart===destination){
+  alert("Choisissez deux services différents.");
+  return;
+ }
+
+ if(!/^[0-9]{8}$/.test(destinataire)){
+  alert("Entrez un numéro fictif de 8 chiffres.");
+  return;
+ }
+
+ if(!Number.isFinite(montant)||montant<100||montant>100000){
+  alert("Le montant doit être entre 100 et 100 000 HTG.");
+  return;
+ }
+
  const frais=calculerFrais();
- if(!confirm("SIMULATION PAYBRIDGE\n\nDépart : "+depart+"\nDestination : "+destination+"\nMontant : "+formaterMontant(montant)+"\nFrais : "+formaterMontant(frais)+"\n\nAucun argent ne sera transféré. Continuer ?"))return;
- const bouton=document.getElementById("btnEchange");bouton.disabled=true;bouton.textContent="Enregistrement...";
- const nouvelleLigne={user_id:utilisateurConnecte.id,source_service:depart,destination_service:destination,recipient_reference:destinataire,amount:montant,fee:frais,status:"simulation"};
- const {data,error}=await supabaseClient.from("transactions").insert(nouvelleLigne).select("id,user_id,source_service,destination_service,recipient_reference,amount,fee,status,created").single();
- bouton.disabled=false;bouton.textContent="Enregistrer la simulation";
- if(error){alert("La simulation n'a pas été enregistrée dans Supabase : "+error.message);return;}
+
+ if(!confirm(
+  "SIMULATION PAYBRIDGE\n\n"+
+  "Départ : "+depart+
+  "\nDestination : "+destination+
+  "\nMontant : "+formaterMontant(montant)+
+  "\nFrais : "+formaterMontant(frais)+
+  "\n\nAucun argent ne sera transféré. Continuer ?"
+ ))return;
+
+ const bouton=document.getElementById("btnEchange");
+ bouton.disabled=true;
+ bouton.textContent="Enregistrement...";
+
+ const nouvelleLigne={
+  user_id:utilisateurConnecte.id,
+  source_service:depart,
+  destination_service:destination,
+  recipient_reference:destinataire,
+  amount:montant,
+  fee:frais,
+  status:"simulation"
+ };
+
+ const {data,error}=await supabaseClient
+  .from("transactions")
+  .insert(nouvelleLigne)
+  .select("id,user_id,source_service,destination_service,recipient_reference,amount,fee,status,created_at")
+  .single();
+
+ bouton.disabled=false;
+ bouton.textContent="Enregistrer la simulation";
+
+ if(error){
+  alert("La simulation n'a pas été enregistrée dans Supabase : "+error.message);
+  return;
+ }
+
  historiqueCache.unshift(convertirLigne(data));
+
  alert("Simulation enregistrée dans votre compte PayBridge. Aucun transfert d'argent effectué.");
- document.getElementById("montant").value="";document.getElementById("destinataire").value="";
- calculerFrais();actualiserAccueil();ouvrirPage("pageHistorique");
+
+ document.getElementById("montant").value="";
+ document.getElementById("destinataire").value="";
+
+ calculerFrais();
+ actualiserAccueil();
+ ouvrirPage("pageHistorique");
 }
+
 function afficherHistorique(){
- const h=obtenirHistorique(),zone=document.getElementById("listeHistorique");
- if(!h.length){zone.innerHTML='<div class="empty">Aucune activité enregistrée.</div>';return;}
- zone.innerHTML=h.map(op=>`<div class="activity"><div><strong>${echapperHTML(op.depart)} → ${echapperHTML(op.destination)}</strong><small>${echapperHTML(op.date)}</small><small>${echapperHTML(op.statut)}</small><small>Frais : ${formaterMontant(op.frais)}</small></div><div class="amount">${formaterMontant(op.montant)}</div></div>`).join("");
+ const h=obtenirHistorique();
+ const zone=document.getElementById("listeHistorique");
+
+ if(!h.length){
+  zone.innerHTML='<div class="empty">Aucune activité enregistrée.</div>';
+  return;
+ }
+
+ zone.innerHTML=h.map(op=>`
+  <div class="activity">
+   <div>
+    <strong>${echapperHTML(op.depart)} → ${echapperHTML(op.destination)}</strong>
+    <small>${echapperHTML(op.date)}</small>
+    <small>${echapperHTML(op.statut)}</small>
+    <small>Frais : ${formaterMontant(op.frais)}</small>
+   </div>
+   <div class="amount">${formaterMontant(op.montant)}</div>
+  </div>
+ `).join("");
 }
+
 function afficherNotifications(){
- const h=obtenirHistorique(),zone=document.getElementById("listeNotifications");
- if(!h.length){zone.innerHTML='<div class="empty">Aucune notification.</div>';return;}
- zone.innerHTML=h.map(op=>`<div class="activity"><div><strong>Simulation enregistrée</strong><small>${echapperHTML(op.depart)} vers ${echapperHTML(op.destination)}</small><small>${echapperHTML(op.date)}</small></div><span class="badge">Simulation</span></div>`).join("");
+ const h=obtenirHistorique();
+ const zone=document.getElementById("listeNotifications");
+
+ if(!h.length){
+  zone.innerHTML='<div class="empty">Aucune notification.</div>';
+  return;
+ }
+
+ zone.innerHTML=h.map(op=>`
+  <div class="activity">
+   <div>
+    <strong>Simulation enregistrée</strong>
+    <small>${echapperHTML(op.depart)} vers ${echapperHTML(op.destination)}</small>
+    <small>${echapperHTML(op.date)}</small>
+   </div>
+   <span class="badge">Simulation</span>
+  </div>
+ `).join("");
 }
+
 function actualiserAccueil(){
- const h=obtenirHistorique();document.getElementById("statOperations").textContent=h.length;document.getElementById("statNotifications").textContent=h.length;
- const zone=document.getElementById("dernieresActivites");if(!h.length){zone.innerHTML='<div class="empty">Aucune activité pour le moment.</div>';return;}
- zone.innerHTML=h.slice(0,3).map(op=>`<div class="activity"><div><strong>${echapperHTML(op.depart)} → ${echapperHTML(op.destination)}</strong><small>${echapperHTML(op.date)}</small></div><div class="amount">${formaterMontant(op.montant)}</div></div>`).join("");
+ const h=obtenirHistorique();
+
+ document.getElementById("statOperations").textContent=h.length;
+ document.getElementById("statNotifications").textContent=h.length;
+
+ const zone=document.getElementById("dernieresActivites");
+
+ if(!h.length){
+  zone.innerHTML='<div class="empty">Aucune activité pour le moment.</div>';
+  return;
+ }
+
+ zone.innerHTML=h.slice(0,3).map(op=>`
+  <div class="activity">
+   <div>
+    <strong>${echapperHTML(op.depart)} → ${echapperHTML(op.destination)}</strong>
+    <small>${echapperHTML(op.date)}</small>
+   </div>
+   <div class="amount">${formaterMontant(op.montant)}</div>
+  </div>
+ `).join("");
 }
+
 function envoyerMessage(){
- const nom=document.getElementById("nomMessage").value.trim(),email=document.getElementById("emailMessage").value.trim(),objet=document.getElementById("objetMessage").value.trim(),message=document.getElementById("texteMessage").value.trim();
- if(!nom||!email||!objet||!message){alert("Veuillez remplir tous les champs.");return;}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Veuillez entrer une adresse email valide.");return;}
+ const nom=document.getElementById("nomMessage").value.trim();
+ const email=document.getElementById("emailMessage").value.trim();
+ const objet=document.getElementById("objetMessage").value.trim();
+ const message=document.getElementById("texteMessage").value.trim();
+
+ if(!nom||!email||!objet||!message){
+  alert("Veuillez remplir tous les champs.");
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("Veuillez entrer une adresse email valide.");
+  return;
+ }
+
  const contenu="Nom : "+nom+"\nEmail : "+email+"\n\nMessage : "+message;
- window.location.href="mailto:dr0746015@gmail.com?subject="+encodeURIComponent(objet)+"&body="+encodeURIComponent(contenu);
+
+ window.location.href=
+  "mailto:dr0746015@gmail.com?subject="+
+  encodeURIComponent(objet)+
+  "&body="+encodeURIComponent(contenu);
 }
+
 window.addEventListener("load",async()=>{
  const {data,error}=await supabaseClient.auth.getSession();
- if(error){messageAuth("Impossible de vérifier la session : "+error.message,true);return;}
- if(data.session?.user)await chargerProfil(data.session.user);
+
+ if(error){
+  messageAuth("Impossible de vérifier la session : "+error.message,true);
+  return;
+ }
+
+ if(data.session?.user){
+  await chargerProfil(data.session.user);
+ }
 });
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.log("Service Worker non disponible :",err)));}
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(err=>console.log("Service Worker non disponible :",err));
+ });
+}
 </script>
+
 </body>
 </html>
