@@ -53,7 +53,7 @@ header{background:#fff;padding:17px 20px;border-bottom:1px solid #e7eee9}
 .menu-card small{display:block;margin-top:5px}
 .card{background:#fff;border-radius:15px;padding:18px;margin-top:15px;box-shadow:0 2px 9px #00000008}
 .fee-box{background:#f2f8f4;padding:14px;border-radius:10px;margin-top:18px}
-.fee-line{display:flex;justify-content:space-between;font-size:13px;padding:8px 0}
+.fee-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0}
 .fee-line.total{border-top:1px solid #d6e4da;margin-top:5px;padding-top:13px;font-weight:bold;color:var(--green)}
 .activity{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #edf1ee;font-size:13px}
 .activity:last-child{border-bottom:0}
@@ -84,16 +84,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px}
 <h2>Créer un compte</h2>
 <label>Nom complet</label>
 <input id="nomInscription" type="text" autocomplete="name" placeholder="Votre nom complet">
-
 <label>Numéro de téléphone</label>
 <input id="telephoneInscription" type="tel" autocomplete="tel" placeholder="Votre numéro">
-
 <label>Adresse email</label>
 <input id="emailInscription" type="email" autocomplete="email" placeholder="Votre email">
-
 <label>Mot de passe</label>
 <input id="passwordInscription" type="password" autocomplete="new-password" placeholder="Minimum 8 caractères">
-
 <button class="btn" onclick="inscrire()">Créer mon compte</button>
 <button class="btn btn-secondary" onclick="afficherConnexion()">J'ai déjà un compte</button>
 </div>
@@ -102,25 +98,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px}
 <h2>Connexion</h2>
 <label>Adresse email</label>
 <input id="emailConnexion" type="email" autocomplete="email" placeholder="Votre email">
-
 <label>Mot de passe</label>
 <input id="passwordConnexion" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
-
 <button class="btn" onclick="seConnecter()">Se connecter</button>
 <button class="btn btn-secondary" onclick="afficherInscription()">Créer un compte</button>
 </div>
 
 <p id="authMessage" role="status" style="font-size:13px;margin-top:15px;text-align:center;color:#087c4b"></p>
-
-<div class="notice">
-Ne saisissez jamais votre code secret MonCash ou NatCash. PayBridge ne vous le demandera jamais.
+<div class="notice">Ne saisissez jamais votre code secret MonCash ou NatCash. PayBridge ne vous le demandera jamais.</div>
 </div>
-</div>
-
-<div class="login-footer">
-<strong>PayBridge</strong> © 2026<br>
-Plus proche de vous !
-</div>
+<div class="login-footer"><strong>PayBridge</strong> © 2026<br>Plus proche de vous !</div>
 </div>
 </div>
 
@@ -147,138 +134,118 @@ Plus proche de vous !
 </div>
 
 <div class="stats">
-<div class="stat">
-<strong id="statOperations">0</strong>
-<small>Simulations enregistrées</small>
-</div>
-<div class="stat">
-<strong id="statNotifications">0</strong>
-<small>Notifications</small>
-</div>
+<div class="stat"><strong id="statOperations">0</strong><small>Opérations enregistrées</small></div>
+<div class="stat"><strong id="statNotifications">0</strong><small>Notifications</small></div>
 </div>
 
 <div class="section-title">Services disponibles</div>
 <div class="grid">
-
+<div class="menu-card" onclick="preparerOperation('depot')">
+<div class="symbol">↓</div><strong>Dépôt</strong><small>MonCash ou NatCash</small>
+</div>
+<div class="menu-card" onclick="preparerOperation('retrait')">
+<div class="symbol">↑</div><strong>Retrait</strong><small>MonCash ou NatCash</small>
+</div>
 <div class="menu-card" onclick="ouvrirPage('pageEchange')">
-<div class="symbol">⇄</div>
-<strong>Échange</strong>
-<small>Simuler un échange</small>
+<div class="symbol">⇄</div><strong>Échange</strong><small>Simuler un échange</small>
 </div>
-
 <div class="menu-card" onclick="ouvrirPage('pageHistorique')">
-<div class="symbol">▤</div>
-<strong>Historique</strong>
-<small>Voir les activités</small>
+<div class="symbol">▤</div><strong>Historique</strong><small>Voir les activités</small>
 </div>
-
 <div class="menu-card" onclick="ouvrirPage('pageNotifications')">
-<div class="symbol">♧</div>
-<strong>Notifications</strong>
-<small>Vos confirmations</small>
+<div class="symbol">♧</div><strong>Notifications</strong><small>Vos confirmations</small>
 </div>
-
 <div class="menu-card" onclick="ouvrirPage('pageAssistance')">
-<div class="symbol">✉</div>
-<strong>Assistance</strong>
-<small>Nous contacter</small>
+<div class="symbol">✉</div><strong>Assistance</strong><small>Nous contacter</small>
 </div>
-
 </div>
 
 <div class="section-title">Activités récentes</div>
-<div class="card" id="dernieresActivites">
-<div class="empty">Aucune activité pour le moment.</div>
+<div class="card" id="dernieresActivites"><div class="empty">Aucune activité pour le moment.</div></div>
+</section>
+
+<section id="pageOperation" class="page">
+<h2 id="titreOperation">Nouvelle opération</h2>
+<p class="subtitle" id="descriptionOperation">Choisissez votre service.</p>
+
+<div class="card">
+<label>Type d'opération</label>
+<select id="typeOperation" onchange="changerTypeOperation()">
+<option value="depot">Dépôt</option>
+<option value="retrait">Retrait</option>
+</select>
+
+<label>Service de paiement</label>
+<select id="serviceOperation">
+<option value="MonCash">MonCash</option>
+<option value="NatCash">NatCash</option>
+</select>
+
+<label>Numéro du portefeuille</label>
+<input id="numeroOperation" type="tel" inputmode="numeric" placeholder="Numéro du portefeuille">
+
+<label>Montant (HTG)</label>
+<input id="montantOperation" type="number" min="100" max="100000" placeholder="Entrez le montant" oninput="calculerOperation()">
+
+<div class="fee-box">
+<div class="fee-line"><span>Montant demandé</span><strong id="operationMontant">0 HTG</strong></div>
+<div class="fee-line"><span>Frais</span><strong id="operationFrais">0 HTG</strong></div>
+<div class="fee-line total"><span>Montant net estimé</span><strong id="operationNet">0 HTG</strong></div>
+</div>
+
+<div class="notice">
+Cette version enregistre une simulation uniquement. Aucun dépôt ou retrait réel n'est effectué. Ne saisissez aucun code PIN.
+</div>
+
+<button class="btn" id="btnOperation" onclick="confirmerOperation()">Enregistrer la simulation</button>
+<button class="btn btn-secondary" onclick="ouvrirPage('pageAccueil')">Retour à l'accueil</button>
 </div>
 </section>
 
 <section id="pageEchange" class="page">
 <h2>Nouvel échange</h2>
 <p class="subtitle">Simulez un échange entre deux services.</p>
-
 <div class="card">
 <label>Service de départ</label>
-<select id="depart">
-<option>MonCash</option>
-<option>NatCash</option>
-</select>
-
+<select id="depart"><option>MonCash</option><option>NatCash</option></select>
 <label>Service de destination</label>
-<select id="destination">
-<option>NatCash</option>
-<option>MonCash</option>
-</select>
-
+<select id="destination"><option>NatCash</option><option>MonCash</option></select>
 <label>Numéro fictif du destinataire</label>
-<input id="destinataire" type="text" inputmode="numeric" placeholder="8 chiffres fictifs">
-
+<input id="destinataire" type="text" inputmode="numeric" placeholder="Numéro du destinataire">
 <label>Montant à échanger (HTG)</label>
 <input id="montant" type="number" min="100" max="100000" placeholder="Entrez le montant" oninput="calculerFrais()">
 
 <div class="fee-box">
-<div class="fee-line">
-<span>Montant</span>
-<strong id="affMontant">0 HTG</strong>
-</div>
-<div class="fee-line">
-<span>Frais de simulation</span>
-<strong id="affFrais">0 HTG</strong>
-</div>
-<div class="fee-line total">
-<span>Total estimé</span>
-<strong id="affTotal">0 HTG</strong>
-</div>
+<div class="fee-line"><span>Montant</span><strong id="affMontant">0 HTG</strong></div>
+<div class="fee-line"><span>Frais</span><strong id="affFrais">0 HTG</strong></div>
+<div class="fee-line total"><span>Montant net estimé</span><strong id="affTotal">0 HTG</strong></div>
 </div>
 
-<div class="notice">
-Cette opération est uniquement une simulation. Aucun argent ne sera envoyé ou reçu.
-</div>
-
+<div class="notice">Simulation uniquement. Aucun argent ne sera envoyé ou reçu.</div>
 <button class="btn" id="btnEchange" onclick="confirmerEchange()">Enregistrer la simulation</button>
 </div>
 </section>
 
 <section id="pageHistorique" class="page">
 <h2>Historique détaillé</h2>
-<p class="subtitle">Vos simulations enregistrées dans votre compte Supabase.</p>
-<div class="card" id="listeHistorique">
-<div class="empty">Chargement...</div>
-</div>
+<p class="subtitle">Vos opérations enregistrées dans Supabase.</p>
+<div class="card" id="listeHistorique"><div class="empty">Chargement...</div></div>
 </section>
 
 <section id="pageNotifications" class="page">
 <h2>Notifications</h2>
-<p class="subtitle">Les confirmations de vos simulations.</p>
-<div class="card" id="listeNotifications">
-<div class="empty">Aucune notification.</div>
-</div>
+<p class="subtitle">Les confirmations de vos opérations.</p>
+<div class="card" id="listeNotifications"><div class="empty">Aucune notification.</div></div>
 </section>
 
 <section id="pageProfil" class="page">
 <h2>Mon profil</h2>
 <p class="subtitle">Informations de votre compte.</p>
-
 <div class="card">
-<div class="info-line">
-<strong>Nom</strong>
-<p id="profilNom" style="margin-top:6px">-</p>
-</div>
-
-<div class="info-line">
-<strong>Numéro de téléphone</strong>
-<p id="profilTelephone" style="margin-top:6px">-</p>
-</div>
-
-<div class="info-line">
-<strong>Email</strong>
-<p id="profilEmail" style="margin-top:6px">-</p>
-</div>
-
-<div class="info-line">
-<strong>Type de compte</strong>
-<p style="margin-top:6px">Compte utilisateur PayBridge</p>
-</div>
-
+<div class="info-line"><strong>Nom</strong><p id="profilNom" style="margin-top:6px">-</p></div>
+<div class="info-line"><strong>Numéro de téléphone</strong><p id="profilTelephone" style="margin-top:6px">-</p></div>
+<div class="info-line"><strong>Email</strong><p id="profilEmail" style="margin-top:6px">-</p></div>
+<div class="info-line"><strong>Type de compte</strong><p style="margin-top:6px">Compte utilisateur PayBridge</p></div>
 <button class="btn btn-secondary" onclick="deconnexion()">Se déconnecter</button>
 </div>
 </section>
@@ -286,32 +253,13 @@ Cette opération est uniquement une simulation. Aucun argent ne sera envoyé ou 
 <section id="pageAssistance" class="page">
 <h2>Assistance clientèle</h2>
 <p class="subtitle">Contactez notre service d'assistance.</p>
-
 <div class="card">
-<div class="info-line">
-<strong>WhatsApp</strong>
-<p style="margin:6px 0">+509 4777 1589</p>
-<a href="https://wa.me/50947771589" style="color:#087c4b">Contacter sur WhatsApp</a>
-</div>
-
-<div class="info-line">
-<strong>Email</strong>
-<p style="margin:6px 0">dr0746015@gmail.com</p>
-<a href="mailto:dr0746015@gmail.com" style="color:#087c4b">Envoyer un email</a>
-</div>
-
-<label>Votre nom</label>
-<input id="nomMessage" placeholder="Votre nom">
-
-<label>Votre email</label>
-<input id="emailMessage" type="email" placeholder="Votre email">
-
-<label>Objet</label>
-<input id="objetMessage" placeholder="Objet du message">
-
-<label>Votre message</label>
-<textarea id="texteMessage" rows="4" placeholder="Écrivez votre message"></textarea>
-
+<div class="info-line"><strong>WhatsApp</strong><p style="margin:6px 0">+509 4777 1589</p><a href="https://wa.me/50947771589" style="color:#087c4b">Contacter sur WhatsApp</a></div>
+<div class="info-line"><strong>Email</strong><p style="margin:6px 0">dr0746015@gmail.com</p><a href="mailto:dr0746015@gmail.com" style="color:#087c4b">Envoyer un email</a></div>
+<label>Votre nom</label><input id="nomMessage" placeholder="Votre nom">
+<label>Votre email</label><input id="emailMessage" type="email" placeholder="Votre email">
+<label>Objet</label><input id="objetMessage" placeholder="Objet du message">
+<label>Votre message</label><textarea id="texteMessage" rows="4" placeholder="Écrivez votre message"></textarea>
 <button class="btn" onclick="envoyerMessage()">Préparer le message</button>
 </div>
 </section>
@@ -319,13 +267,11 @@ Cette opération est uniquement une simulation. Aucun argent ne sera envoyé ou 
 <section id="pageParametres" class="page">
 <h2>Paramètres</h2>
 <p class="subtitle">Informations et préférences de PayBridge.</p>
-
 <div class="card">
 <h3>Informations de l'application</h3>
 <div class="info-line">Nom : PayBridge</div>
-<div class="info-line">Version : 1.2</div>
+<div class="info-line">Version : 1.3</div>
 <div class="info-line">Langue : Français</div>
-
 <button class="btn btn-secondary" onclick="ouvrirPage('pageConfidentialite')">Confidentialité</button>
 <button class="btn btn-secondary" onclick="ouvrirPage('pageConditions')">Conditions d'utilisation</button>
 <button class="btn btn-secondary" onclick="ouvrirPage('pageAssistance')">Contacter l'assistance</button>
@@ -334,40 +280,22 @@ Cette opération est uniquement une simulation. Aucun argent ne sera envoyé ou 
 
 <section id="pageConfidentialite" class="page">
 <h2>Confidentialité</h2>
-<div class="card">
-<p style="font-size:14px;line-height:1.8">
-PayBridge utilise Supabase pour l'authentification, le profil et l'enregistrement des simulations. Chaque utilisateur ne peut lire que ses propres simulations selon les règles RLS. Cette version ne se connecte pas aux comptes MonCash ou NatCash et ne réalise aucun transfert d'argent. Ne saisissez jamais votre code secret de portefeuille.
-</p>
-</div>
+<div class="card"><p style="font-size:14px;line-height:1.8">PayBridge utilise Supabase pour l'authentification, le profil et l'enregistrement des simulations. Chaque utilisateur ne peut lire que ses propres opérations selon les règles RLS. Cette version ne se connecte pas aux comptes MonCash ou NatCash et ne réalise aucun transfert d'argent. Ne saisissez jamais votre code secret de portefeuille.</p></div>
 </section>
 
 <section id="pageConditions" class="page">
 <h2>Conditions d'utilisation</h2>
-<div class="card">
-<p style="font-size:14px;line-height:1.8">
-PayBridge est actuellement une application de simulation. Les montants et frais affichés sont fictifs. Aucune transaction financière réelle n'est effectuée. Les transferts réels nécessitent les API officielles et l'autorisation des fournisseurs.
-</p>
-</div>
+<div class="card"><p style="font-size:14px;line-height:1.8">PayBridge est actuellement une application de simulation. Les montants et frais affichés sont des estimations basées sur le barème configuré. Aucune transaction financière réelle n'est effectuée. Les transferts réels nécessitent les API officielles et l'autorisation des fournisseurs.</p></div>
 </section>
 
 <footer>PayBridge © 2026 — Simulations uniquement</footer>
 
 <nav class="bottom-nav">
-<button class="nav-item active" onclick="ouvrirPage('pageAccueil',this)">
-<span>⌂</span>Accueil
-</button>
-<button class="nav-item" onclick="ouvrirPage('pageEchange',this)">
-<span>⇄</span>Échange
-</button>
-<button class="nav-item" onclick="ouvrirPage('pageHistorique',this)">
-<span>▤</span>Historique
-</button>
-<button class="nav-item" onclick="ouvrirPage('pageProfil',this)">
-<span>♙</span>Profil
-</button>
-<button class="nav-item" onclick="ouvrirPage('pageParametres',this)">
-<span>⚙</span>Plus
-</button>
+<button class="nav-item active" onclick="ouvrirPage('pageAccueil',this)"><span>⌂</span>Accueil</button>
+<button class="nav-item" onclick="ouvrirPage('pageOperation',this)"><span>↓↑</span>Dépôt/Retrait</button>
+<button class="nav-item" onclick="ouvrirPage('pageEchange',this)"><span>⇄</span>Échange</button>
+<button class="nav-item" onclick="ouvrirPage('pageHistorique',this)"><span>▤</span>Historique</button>
+<button class="nav-item" onclick="ouvrirPage('pageProfil',this)"><span>♙</span>Profil</button>
 </nav>
 </div>
 
@@ -424,143 +352,86 @@ async function inscrire(){
   messageAuth("Remplissez tous les champs.",true);
   return;
  }
-
  if(password.length<8){
   messageAuth("Le mot de passe doit contenir au moins 8 caractères.",true);
   return;
  }
 
  messageAuth("Création du compte en cours...");
-
  const {data,error}=await supabaseClient.auth.signUp({
-  email,
-  password,
-  options:{
-   data:{
-    full_name:nom,
-    phone:telephone
-   }
-  }
+  email,password,
+  options:{data:{full_name:nom,phone:telephone}}
  });
 
- if(error){
-  messageAuth(error.message,true);
-  return;
- }
-
- if(data.session&&data.user){
-  await chargerProfil(data.user);
- }else{
-  messageAuth("Compte créé. Vérifiez votre email pour confirmer l'inscription, puis connectez-vous.");
- }
+ if(error){messageAuth(error.message,true);return;}
+ if(data.session&&data.user){await chargerProfil(data.user);}
+ else{messageAuth("Compte créé. Vérifiez votre email puis connectez-vous.");}
 }
 
 async function seConnecter(){
  const email=document.getElementById("emailConnexion").value.trim();
  const password=document.getElementById("passwordConnexion").value;
-
- if(!email||!password){
-  messageAuth("Entrez votre email et votre mot de passe.",true);
-  return;
- }
+ if(!email||!password){messageAuth("Entrez votre email et votre mot de passe.",true);return;}
 
  messageAuth("Connexion en cours...");
-
- const {data,error}=await supabaseClient.auth.signInWithPassword({
-  email,
-  password
- });
-
- if(error){
-  messageAuth(error.message,true);
-  return;
- }
-
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){messageAuth(error.message,true);return;}
  await chargerProfil(data.user);
 }
 
 async function chargerProfil(user){
  if(!user)return;
-
  utilisateurConnecte=user;
 
  const {data:profil,error}=await supabaseClient
-  .from("profiles")
-  .select("id,full_name,phone")
-  .eq("id",user.id)
-  .maybeSingle();
+  .from("profiles").select("id,full_name,phone")
+  .eq("id",user.id).maybeSingle();
 
- if(error){
-  messageAuth("Connexion réussie, mais lecture du profil impossible : "+error.message,true);
-  return;
- }
+ if(error){messageAuth("Lecture du profil impossible : "+error.message,true);return;}
 
  let p=profil;
-
  if(!p){
   const nouveau={
    id:user.id,
    full_name:user.user_metadata?.full_name||user.email||"Utilisateur",
    phone:user.user_metadata?.phone||""
   };
-
   const {data:insere,error:insertError}=await supabaseClient
-   .from("profiles")
-   .insert(nouveau)
-   .select("id,full_name,phone")
-   .single();
-
-  if(insertError){
-   messageAuth("Profil non créé : "+insertError.message,true);
-   return;
-  }
-
+   .from("profiles").insert(nouveau)
+   .select("id,full_name,phone").single();
+  if(insertError){messageAuth("Profil non créé : "+insertError.message,true);return;}
   p=insere;
  }
 
  document.getElementById("profilNom").textContent=p.full_name||"Utilisateur";
  document.getElementById("profilTelephone").textContent=p.phone||"Non renseigné";
  document.getElementById("profilEmail").textContent=user.email||"-";
-
- document.getElementById("salutation").textContent=
-  "Bienvenue, "+(p.full_name||"Utilisateur");
+ document.getElementById("salutation").textContent="Bienvenue, "+(p.full_name||"Utilisateur");
 
  document.getElementById("loginPage").classList.add("hidden");
  document.getElementById("app").classList.remove("hidden");
 
  await chargerHistorique();
-
  ouvrirPage("pageAccueil");
  actualiserAccueil();
 }
 
 async function deconnexion(){
  const {error}=await supabaseClient.auth.signOut();
-
- if(error){
-  alert("Erreur de déconnexion : "+error.message);
-  return;
- }
+ if(error){alert("Erreur de déconnexion : "+error.message);return;}
 
  utilisateurConnecte=null;
  historiqueCache=[];
-
  document.getElementById("app").classList.add("hidden");
  document.getElementById("loginPage").classList.remove("hidden");
-
  afficherConnexion();
-
  document.getElementById("emailConnexion").value="";
  document.getElementById("passwordConnexion").value="";
 }
 
 function echapperHTML(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
@@ -568,13 +439,9 @@ function formaterMontant(n){
  return Number(n||0).toLocaleString("fr-FR")+" HTG";
 }
 
-/* CORRECTION : utilisation de created_at */
 function lireDate(op){
  const d=op.created_at?new Date(op.created_at):null;
-
- return d&&!isNaN(d)
-  ?d.toLocaleString("fr-FR")
-  :"Date non disponible";
+ return d&&!isNaN(d)?d.toLocaleString("fr-FR"):"Date non disponible";
 }
 
 function convertirLigne(row){
@@ -590,7 +457,6 @@ function convertirLigne(row){
  };
 }
 
-/* HISTORIQUE : created_at */
 async function chargerHistorique(){
  if(!utilisateurConnecte)return;
 
@@ -604,17 +470,18 @@ async function chargerHistorique(){
   alert("Impossible de charger l'historique Supabase : "+error.message);
   return;
  }
-
  historiqueCache=(data||[]).map(convertirLigne);
 }
 
-function obtenirHistorique(){
- return historiqueCache;
+function obtenirFrais(montant){
+ const tranche=baremeFrais.find(t=>montant>=t.min&&montant<=t.max);
+ return tranche?tranche.frais:0;
 }
+
+function obtenirHistorique(){return historiqueCache;}
 
 function ouvrirPage(id,bouton){
  document.querySelectorAll("#app .page").forEach(p=>p.classList.remove("active"));
-
  const cible=document.getElementById(id);
  if(cible)cible.classList.add("active");
 
@@ -622,58 +489,85 @@ function ouvrirPage(id,bouton){
 
  const map={
   pageAccueil:0,
-  pageEchange:1,
-  pageHistorique:2,
-  pageProfil:3,
-  pageParametres:4
+  pageOperation:1,
+  pageEchange:2,
+  pageHistorique:3,
+  pageProfil:4
  };
 
- if(bouton){
-  bouton.classList.add("active");
- }else if(map[id]!==undefined){
-  document.querySelectorAll(".nav-item")[map[id]].classList.add("active");
- }
+ if(bouton)bouton.classList.add("active");
+ else if(map[id]!==undefined)document.querySelectorAll(".nav-item")[map[id]].classList.add("active");
 
  if(id==="pageHistorique")afficherHistorique();
  if(id==="pageNotifications")afficherNotifications();
  if(id==="pageAccueil")actualiserAccueil();
 }
 
-function calculerFrais(){
- const montant=Number(document.getElementById("montant").value);
-
- const tranche=baremeFrais.find(t=>
-  montant>=t.min&&montant<=t.max
- );
-
- const frais=tranche?tranche.frais:0;
- const m=Number.isFinite(montant)?montant:0;
-
- document.getElementById("affMontant").textContent=formaterMontant(m);
- document.getElementById("affFrais").textContent=formaterMontant(frais);
- document.getElementById("affTotal").textContent=formaterMontant(m+frais);
-
- return frais;
+function preparerOperation(type){
+ document.getElementById("typeOperation").value=type;
+ document.getElementById("serviceOperation").value="MonCash";
+ document.getElementById("numeroOperation").value="";
+ document.getElementById("montantOperation").value="";
+ changerTypeOperation();
+ calculerOperation();
+ ouvrirPage("pageOperation");
 }
 
-async function confirmerEchange(){
- if(!utilisateurConnecte){
-  alert("Connectez-vous d'abord.");
-  return;
+function changerTypeOperation(){
+ const type=document.getElementById("typeOperation").value;
+ document.getElementById("titreOperation").textContent=type==="depot"?"Nouveau dépôt":"Nouveau retrait";
+ document.getElementById("descriptionOperation").textContent=
+  type==="depot"?"Simuler un dépôt MonCash ou NatCash.":"Simuler un retrait MonCash ou NatCash.";
+ document.getElementById("btnOperation").textContent=
+  type==="depot"?"Enregistrer la simulation de dépôt":"Enregistrer la simulation de retrait";
+ calculerOperation();
+}
+
+function calculerOperation(){
+ const montant=Number(document.getElementById("montantOperation").value);
+ const valide=Number.isFinite(montant)&&montant>=100&&montant<=100000;
+ const frais=valide?obtenirFrais(montant):0;
+ const net=valide?Math.max(0,montant-frais):0;
+
+ document.getElementById("operationMontant").textContent=formaterMontant(valide?montant:0);
+ document.getElementById("operationFrais").textContent=formaterMontant(frais);
+ document.getElementById("operationNet").textContent=formaterMontant(net);
+ return {frais,net};
+}
+
+async function enregistrerTransaction(ligne,bouton,texteInitial){
+ bouton.disabled=true;
+ bouton.textContent="Enregistrement...";
+
+ const {data,error}=await supabaseClient
+  .from("transactions")
+  .insert(ligne)
+  .select("id,user_id,source_service,destination_service,recipient_reference,amount,fee,status,created_at")
+  .single();
+
+ bouton.disabled=false;
+ bouton.textContent=texteInitial;
+
+ if(error){
+  alert("Enregistrement impossible : "+error.message);
+  return false;
  }
 
- const depart=document.getElementById("depart").value;
- const destination=document.getElementById("destination").value;
- const destinataire=document.getElementById("destinataire").value.trim();
- const montant=Number(document.getElementById("montant").value);
+ historiqueCache.unshift(convertirLigne(data));
+ actualiserAccueil();
+ return true;
+}
 
- if(depart===destination){
-  alert("Choisissez deux services différents.");
-  return;
- }
+async function confirmerOperation(){
+ if(!utilisateurConnecte){alert("Connectez-vous d'abord.");return;}
 
- if(!/^[0-9]{8}$/.test(destinataire)){
-  alert("Entrez un numéro fictif de 8 chiffres.");
+ const type=document.getElementById("typeOperation").value;
+ const service=document.getElementById("serviceOperation").value;
+ const numero=document.getElementById("numeroOperation").value.trim();
+ const montant=Number(document.getElementById("montantOperation").value);
+
+ if(!/^[0-9]{8,15}$/.test(numero)){
+  alert("Entrez un numéro valide de 8 à 15 chiffres.");
   return;
  }
 
@@ -682,22 +576,86 @@ async function confirmerEchange(){
   return;
  }
 
- const frais=calculerFrais();
+ const {frais,net}=calculerOperation();
+ if(net<=0){alert("Le montant net doit être supérieur à zéro.");return;}
+
+ const libelle=type==="depot"?"Dépôt "+service:"Retrait "+service;
+ const depart=type==="depot"?service:"PayBridge";
+ const destination=type==="depot"?"PayBridge":service;
 
  if(!confirm(
   "SIMULATION PAYBRIDGE\n\n"+
-  "Départ : "+depart+
+  "Opération : "+libelle+
+  "\nMontant : "+formaterMontant(montant)+
+  "\nFrais déduits : "+formaterMontant(frais)+
+  "\nMontant net estimé : "+formaterMontant(net)+
+  "\n\nAucun argent ne sera transféré. Continuer ?"
+ ))return;
+
+ const bouton=document.getElementById("btnOperation");
+ const ligne={
+  user_id:utilisateurConnecte.id,
+  source_service:depart,
+  destination_service:destination,
+  recipient_reference:numero,
+  amount:montant,
+  fee:frais,
+  status:type+"_simulation"
+ };
+
+ const ok=await enregistrerTransaction(ligne,bouton,
+  type==="depot"?"Enregistrer la simulation de dépôt":"Enregistrer la simulation de retrait");
+
+ if(!ok)return;
+
+ alert("Simulation enregistrée dans votre compte PayBridge. Montant net estimé : "+formaterMontant(net)+". Aucun transfert réel effectué.");
+
+ document.getElementById("montantOperation").value="";
+ document.getElementById("numeroOperation").value="";
+ calculerOperation();
+ ouvrirPage("pageHistorique");
+}
+
+function calculerFrais(){
+ const montant=Number(document.getElementById("montant").value);
+ const valide=Number.isFinite(montant)&&montant>=100&&montant<=100000;
+ const frais=valide?obtenirFrais(montant):0;
+ const net=valide?Math.max(0,montant-frais):0;
+
+ document.getElementById("affMontant").textContent=formaterMontant(valide?montant:0);
+ document.getElementById("affFrais").textContent=formaterMontant(frais);
+ document.getElementById("affTotal").textContent=formaterMontant(net);
+ return frais;
+}
+
+async function confirmerEchange(){
+ if(!utilisateurConnecte){alert("Connectez-vous d'abord.");return;}
+
+ const depart=document.getElementById("depart").value;
+ const destination=document.getElementById("destination").value;
+ const destinataire=document.getElementById("destinataire").value.trim();
+ const montant=Number(document.getElementById("montant").value);
+
+ if(depart===destination){alert("Choisissez deux services différents.");return;}
+ if(!/^[0-9]{8,15}$/.test(destinataire)){alert("Entrez un numéro valide de 8 à 15 chiffres.");return;}
+ if(!Number.isFinite(montant)||montant<100||montant>100000){
+  alert("Le montant doit être entre 100 et 100 000 HTG.");return;
+ }
+
+ const frais=calculerFrais();
+ const net=montant-frais;
+
+ if(!confirm(
+  "SIMULATION PAYBRIDGE\n\nDépart : "+depart+
   "\nDestination : "+destination+
   "\nMontant : "+formaterMontant(montant)+
-  "\nFrais : "+formaterMontant(frais)+
+  "\nFrais déduits : "+formaterMontant(frais)+
+  "\nMontant net estimé : "+formaterMontant(net)+
   "\n\nAucun argent ne sera transféré. Continuer ?"
  ))return;
 
  const bouton=document.getElementById("btnEchange");
- bouton.disabled=true;
- bouton.textContent="Enregistrement...";
-
- const nouvelleLigne={
+ const ligne={
   user_id:utilisateurConnecte.id,
   source_service:depart,
   destination_service:destination,
@@ -707,29 +665,13 @@ async function confirmerEchange(){
   status:"simulation"
  };
 
- const {data,error}=await supabaseClient
-  .from("transactions")
-  .insert(nouvelleLigne)
-  .select("id,user_id,source_service,destination_service,recipient_reference,amount,fee,status,created_at")
-  .single();
+ const ok=await enregistrerTransaction(ligne,bouton,"Enregistrer la simulation");
+ if(!ok)return;
 
- bouton.disabled=false;
- bouton.textContent="Enregistrer la simulation";
-
- if(error){
-  alert("La simulation n'a pas été enregistrée dans Supabase : "+error.message);
-  return;
- }
-
- historiqueCache.unshift(convertirLigne(data));
-
- alert("Simulation enregistrée dans votre compte PayBridge. Aucun transfert d'argent effectué.");
-
+ alert("Simulation enregistrée. Montant net estimé : "+formaterMontant(net)+". Aucun transfert effectué.");
  document.getElementById("montant").value="";
  document.getElementById("destinataire").value="";
-
  calculerFrais();
- actualiserAccueil();
  ouvrirPage("pageHistorique");
 }
 
@@ -748,9 +690,9 @@ function afficherHistorique(){
     <strong>${echapperHTML(op.depart)} → ${echapperHTML(op.destination)}</strong>
     <small>${echapperHTML(op.date)}</small>
     <small>${echapperHTML(op.statut)}</small>
-    <small>Frais : ${formaterMontant(op.frais)}</small>
+    <small>Frais déduits : ${formaterMontant(op.frais)}</small>
    </div>
-   <div class="amount">${formaterMontant(op.montant)}</div>
+   <div class="amount">${formaterMontant(op.montant-op.frais)}</div>
   </div>
  `).join("");
 }
@@ -767,7 +709,7 @@ function afficherNotifications(){
  zone.innerHTML=h.map(op=>`
   <div class="activity">
    <div>
-    <strong>Simulation enregistrée</strong>
+    <strong>Opération enregistrée</strong>
     <small>${echapperHTML(op.depart)} vers ${echapperHTML(op.destination)}</small>
     <small>${echapperHTML(op.date)}</small>
    </div>
@@ -778,12 +720,10 @@ function afficherNotifications(){
 
 function actualiserAccueil(){
  const h=obtenirHistorique();
-
  document.getElementById("statOperations").textContent=h.length;
  document.getElementById("statNotifications").textContent=h.length;
 
  const zone=document.getElementById("dernieresActivites");
-
  if(!h.length){
   zone.innerHTML='<div class="empty">Aucune activité pour le moment.</div>';
   return;
@@ -795,7 +735,7 @@ function actualiserAccueil(){
     <strong>${echapperHTML(op.depart)} → ${echapperHTML(op.destination)}</strong>
     <small>${echapperHTML(op.date)}</small>
    </div>
-   <div class="amount">${formaterMontant(op.montant)}</div>
+   <div class="amount">${formaterMontant(op.montant-op.frais)}</div>
   </div>
  `).join("");
 }
@@ -806,35 +746,20 @@ function envoyerMessage(){
  const objet=document.getElementById("objetMessage").value.trim();
  const message=document.getElementById("texteMessage").value.trim();
 
- if(!nom||!email||!objet||!message){
-  alert("Veuillez remplir tous les champs.");
-  return;
- }
-
+ if(!nom||!email||!objet||!message){alert("Veuillez remplir tous les champs.");return;}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  alert("Veuillez entrer une adresse email valide.");
-  return;
+  alert("Veuillez entrer une adresse email valide.");return;
  }
 
  const contenu="Nom : "+nom+"\nEmail : "+email+"\n\nMessage : "+message;
-
- window.location.href=
-  "mailto:dr0746015@gmail.com?subject="+
-  encodeURIComponent(objet)+
-  "&body="+encodeURIComponent(contenu);
+ window.location.href="mailto:dr0746015@gmail.com?subject="+
+ encodeURIComponent(objet)+"&body="+encodeURIComponent(contenu);
 }
 
 window.addEventListener("load",async()=>{
  const {data,error}=await supabaseClient.auth.getSession();
-
- if(error){
-  messageAuth("Impossible de vérifier la session : "+error.message,true);
-  return;
- }
-
- if(data.session?.user){
-  await chargerProfil(data.session.user);
- }
+ if(error){messageAuth("Impossible de vérifier la session : "+error.message,true);return;}
+ if(data.session?.user)await chargerProfil(data.session.user);
 });
 
 if("serviceWorker" in navigator){
